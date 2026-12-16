@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "rc_smart_pointer"
+name = "rust_rc_smart_pointer"
 version = "0.1.0"
