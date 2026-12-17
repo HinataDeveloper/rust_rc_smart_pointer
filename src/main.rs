@@ -26,28 +26,8 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
-use crate::List::{Cons, Nil};
-
 fn main() {
     println!("\n");
 
-    let share_list = Box::new(Cons(5, Box::new(Cons(6, Box::new(Nil)))));
-
-    // share_list was moved to the a
-    let a = Cons(1, share_list);
-
-    // enoucnter with compile time error
-    let b = Cons(3, share_list);
-
-    // encounter with compile time error
-    let c = Cons(5, share_list);
-
-    
     println!("\nThe End ...\n");
-}
-
-#[derive(Debug)]
-enum List {
-    Cons(i32, Box<Self>),
-    Nil,
 }
