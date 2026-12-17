@@ -8,13 +8,13 @@
 
 // Kernel Version: 7.3.7-300.fc45.x86_64
 
-// rustc 1.102.0-nightly (995a63205 2026-12-14)
+// rustc 1.102.0-nightly (09a4ad6b6 2026-12-16)
 // binary: rustc
-// commit-hash: 995a63205eff9820d50bcdd66137a222c8f67cc2
-// commit-date: 2026-12-14
+// commit-hash: 09a4ad6b65feb4e363c5625faf96a1e53db026b5
+// commit-date: 2026-12-16
 // host: x86_64-unknown-linux-gnu
 // release: 1.102.0-nightly
-// LLVM version: 23.1.7
+// LLVM version: 23.1.8
  
 // cargo 1.102.0-nightly (7eba9fe95 2026-12-11)
 // release: 1.102.0-nightly
@@ -26,8 +26,28 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
+use crate::List::{Cons, Nil};
+
 fn main() {
     println!("\n");
 
+    let share_list = Box::new(Cons(5, Box::new(Cons(6, Box::new(Nil)))));
+
+    // share_list was moved to the a
+    let a = Cons(1, share_list);
+
+    // enoucnter with compile time error
+    let b = Cons(3, share_list);
+
+    // encounter with compile time error
+    let c = Cons(5, share_list);
+
+    
     println!("\nThe End ...\n");
+}
+
+#[derive(Debug)]
+enum List {
+    Cons(i32, Box<Self>),
+    Nil,
 }
